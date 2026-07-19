@@ -1,0 +1,165 @@
+/* ============================================================================
+   LUMINA — VISUAL IDENTITY FOUNDATION
+   "Clear Mountain Light" palette + Warm Naturalist-Minimal aesthetic.
+
+   Everything here is a CSS VARIABLE (a "custom property"). Components never
+   hardcode a color — they reference these names, e.g. color: var(--gold).
+   That means dialing the exact final hex values later is a change in ONE
+   place, and the whole app updates. The dark-mode block at the bottom just
+   re-defines the same names with evening values; flipping data-theme="dark"
+   on the page swaps everything at once.
+
+   Hex values here are a faithful first pass at the locked direction. The
+   scope doc calls exact values "build-time polish" — this is that surface.
+   ============================================================================ */
+
+:root {
+  /* --- LIGHT MODE: "clear mountain light" ------------------------------- */
+
+  /* Base + structure. Cream carries the spacious light background; warm
+     charcoal carries ALL the text/contrast (clears WCAG AA against cream). */
+  --cream: #F5F1E8;          /* light base / page background */
+  --cream-raised: #FBF8F1;   /* slightly lifted surface (cards, Lumina bubble) */
+  --charcoal: #2B2926;       /* text + structure anchor (warm, not brown/blue) */
+  --charcoal-soft: #6B655C;  /* secondary text, hints */
+
+  /* The hero warm accents — warmth LEADS (this is a warm app). */
+  --gold: #C99A3C;           /* aspen gold — hero accent, light-mode "light" */
+  --gold-deep: #A87E2A;      /* darker gold for text-on-gold / hover */
+  --terracotta: #BE6C4A;     /* warm spark for emphasis / special moments */
+
+  /* The botanical supporting voice — FAINT, a touch not a slap. Grounding,
+     calm, and the AI's "it's learning / alive" moments. */
+  --sage: #9DAB8E;           /* muted sage */
+  --evergreen: #5E6B57;      /* deeper evergreen, used sparingly */
+
+  /* Later additions to the family — now full palette citizens (census 7/5:
+     these lived as 9 raw hexes inside TodayRoom.css; defined ONCE here so
+     every room and waypoint shares the same lavender and the same blue). */
+  --lavender: #B5A8C4;       /* Today's identity — dawn sky */
+  --lavender-deep: #6E6280;  /* readable lavender for small text/marks on cream */
+  --dusty-blue: #8095A6;     /* notes / knowledge blue */
+  --dusty-blue-deep: #5A7186;/* readable dusty blue for small text/marks */
+
+  /* Role assignments — components reference THESE, so light/dark swaps cleanly. */
+  --bg: var(--cream);
+  --surface: var(--cream-raised);
+  --text: var(--charcoal);
+  --text-muted: var(--charcoal-soft);
+  --accent: var(--gold);
+  --accent-deep: var(--gold-deep);
+
+  /* Chat bubbles (locked treatment): gold "you" right, cream-deep "Lumina" left. */
+  --bubble-you-bg: var(--gold);
+  --bubble-you-text: #ffffff;
+  --bubble-lumina-bg: var(--cream-raised);
+  --bubble-lumina-text: var(--charcoal);
+
+  /* The ambient presence dot (gold in light mode). */
+  --dot: var(--gold);
+
+  /* Text on the Send button — a warm off-white that reads crisp on gold. */
+  --send-text: #FDF8EE;
+
+  --border: #E4DDCE;         /* hairline, warm */
+
+  /* Chat waypoints — the receipts under a reply wear the color of the place
+     they point to (color as navigation, not decoration), per rooms.js's own
+     assignments: memory receipts → Memory's dusty blue ("the one allowed
+     blue"), reminder cards → Today's lavender, grounding pills → the
+     Library's charcoal ink (external knowledge cited in the book family's
+     color). Deep stops in light mode so 12px marks stay readable; the true
+     room hues carry borders and larger surfaces. */
+  --wp-memory: var(--dusty-blue-deep);
+  --wp-today: var(--lavender-deep);
+  --wp-grounding: var(--charcoal-soft);
+
+  /* Typography */
+  --font-voice: 'Spectral', Georgia, serif;     /* headers + Lumina's voice */
+  --font-body: 'DM Sans', system-ui, sans-serif; /* clean workhorse body */
+
+  /* Spacing scale — calm, breathable. */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 40px;
+  --radius: 14px;
+}
+
+/* --- DARK MODE: "luminous evening" -------------------------------------- */
+/* Same variable NAMES, evening values. Wired to a toggle in the next step;
+   defined now so that toggle is a one-line flip. */
+[data-theme='dark'] {
+  --bg: #252528;             /* neutral warm charcoal base (locked) */
+  --surface: #2F2F32;        /* lifted surface */
+  --text: #ECE8E0;           /* warm off-white, not stark white */
+  --text-muted: #9A958C;
+
+  --accent: var(--sage);     /* dark-mode HERO = sage (evening calm) */
+  --accent-deep: var(--evergreen);
+
+  /* Honey stays as the warm luminous secondary so dark mode still glows. */
+  --bubble-you-bg: var(--gold);
+  --bubble-you-text: #1d1d1f;
+  --bubble-lumina-bg: #34343A;
+  --bubble-lumina-text: #ECE8E0;
+
+  --dot: var(--sage);        /* presence dot shifts to sage in the evening */
+  --border: #3A3A3F;
+
+  /* Warm off-white reads crisp on the dark-mode sage button too. */
+  --send-text: #FDF8EE;
+
+  /* Waypoints keep their MEANING in the dark — same rooms, lifted stops
+     that read on charcoal. (Dark mode's receipts were already sage by
+     accident, via --accent; now it's deliberate in both themes.) */
+  --wp-memory: var(--dusty-blue);
+  --wp-today: var(--lavender);
+  --wp-grounding: var(--text-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* A gentle transition so the (coming) dark-mode toggle fades rather than snaps. */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbars themed to the warm palette so they recede instead of showing the
+   default stark white/gray. Subtle: the thumb uses the border color, darkening
+   a touch on hover. (WebKit/Chromium + Firefox.) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

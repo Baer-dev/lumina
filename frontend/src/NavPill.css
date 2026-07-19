@@ -1,0 +1,94 @@
+/* Nav pill — quiet warm chrome, colored dots do the wayfinding. */
+
+.navpill {
+  position: relative;
+}
+
+.navpill-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.navpill-current:hover {
+  border-color: var(--accent);
+}
+
+.navpill-label {
+  font-weight: 500;
+}
+
+/* A room's color dot. Color comes from an inline --dot-color per room. */
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  flex-shrink: 0;
+}
+
+/* Active room's dot glows (soft halo in its own color). */
+.dot-glow {
+  box-shadow: 0 0 7px 1px var(--dot-color);
+}
+
+/* Small SVG chevron: muted, vertically centered (flex on the parent button
+   handles that), rotates 180° when the menu is open. */
+.chev {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  display: block;
+}
+.chev-up {
+  transform: rotate(180deg);
+}
+
+/* The dropdown — expands downward, right-aligned under the pill. */
+.navpill-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 168px;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.navpill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.navpill-item:hover {
+  background: var(--bg);
+}
+
+.navpill-item.is-active {
+  font-weight: 500;
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The evergreen orb. favicon.ico is what browsers auto-discover; the
+         PNGs are for modern browsers, and apple-touch-icon for mobile
+         bookmarks. All live in frontend/public/ and ship with the build. -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- The web manifest gives Lumina a real app identity: her own taskbar
+         entry and icon (instead of the browser's), a standalone window, and
+         an installable Start Menu presence. This is the standards-based way
+         to be a desktop app, not a browser tab wearing a costume. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#14251E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Spectral (serif, for headers + Lumina's "voice") and DM Sans (clean
+         body text) are BUNDLED with the app (see src/fonts.css and
+         public/fonts/). No Google Fonts request: Lumina touches the internet
+         only for things you switch on by name, and she must look right
+         offline. -->
+
+    <title>Lumina</title>
+
+    <!-- Apply the saved theme and a base background BEFORE React loads, so the
+         first paint is already the right color instead of a flash of white.
+         (React can't prevent this flash because it happens before React runs.) -->
+    <style>
+      :root { --boot-bg: #F5F1E8; }            /* cream (light) */
+      html[data-theme='dark'] { --boot-bg: #252528; }  /* charcoal (dark) */
+      html, body { background: var(--boot-bg); margin: 0; }
+    </style>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('lumina-theme');
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

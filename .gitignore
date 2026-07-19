@@ -1,0 +1,31 @@
+# ============================================================================
+#  Lumina — .gitignore
+# ============================================================================
+
+# --- Python ---
+venv/
+venv_old_*/
+__pycache__/
+*.pyc
+.env
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+
+# --- PyInstaller build artifacts (Hill B) — giant, regenerated each build ---
+backend/build/
+backend/dist/
+*.spec.bak
+
+# --- Logs & OS cruft ---
+*.log
+build.txt
+.DS_Store
+Thumbs.db
+
+# --- Inno Setup installer output ---
+Output/
+
+# --- User data — NEVER commit the local AI's conversations/memories/notes ---
+YourAI/

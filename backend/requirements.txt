@@ -1,0 +1,58 @@
+# Lumina backend dependencies — pinned to the versions this app was built and
+# tested against. Install into a virtual environment:
+#
+#   python -m venv venv
+#   venv\Scripts\activate        (Windows)
+#   pip install -r requirements.txt
+#
+# ...then perform the eviction (below). The glass-box extends here too: every
+# dependency is listed with its job. Lumina's rule of thumb — stdlib for
+# simple domains (weather uses plain urllib), a real library only where the
+# domain is feral (dates, RSS).
+
+# --- The platform -----------------------------------------------------------
+fastapi==0.138.1        # the API server framework
+uvicorn==0.49.0         # the ASGI server that runs it
+pydantic==2.13.4        # request/response models (rides with fastapi, used directly)
+ollama==0.6.2           # talks to the local Ollama models (chat, extraction, brief)
+lancedb==0.33.0         # the memory engine's vector store (embeddings live here)
+numpy==2.5.0            # vector math (memory meaning-map PCA; also a lancedb need)
+kokoro==0.9.4
+soundfile==0.14.0
+faster-whisper==1.2.1
+python-multipart==0.0.32
+
+# --- The feral domains ------------------------------------------------------
+dateparser==1.4.1       # human dates -> real dates ("next Friday", "tomorrow at 9am")
+feedparser==6.0.12      # RSS/Atom in the wild is messy XML; this tames it
+                        # ^ VERIFY this pin: run `pip show feedparser` and match.
+
+# --- The eviction (GPL hygiene) — REQUIRED after every fresh install ---------
+# kokoro pulls in misaki, which pulls espeakng-loader + phonemizer-fork: an
+# OPTIONAL espeak fallback for words the lexicon doesn't know. espeak-ng is
+# GPL-3.0, and Lumina ships with ZERO GPL — unknown words are skipped and
+# taught via pronunciations files instead (see PRONUNCIATION_GUIDE.md). So
+# after pip install, evict the pair:
+#
+#   pip uninstall espeakng-loader phonemizer-fork -y
+#
+# kokoro handles their absence gracefully ("EspeakFallback not Enabled" is
+# the DESIRED state). `pip check` will grumble that misaki wants them back —
+# that grumble is the receipt of a deliberate choice, not a break. The
+# PyInstaller spec also excludes both, so even a forgotten eviction can't
+# leak GPL code into the installer.
+
+# --- The spacy model — REQUIRED for voice, not pip-installable by name -------
+# misaki tokenizes with spacy's en_core_web_sm, which is a MODEL, not a
+# package: a bare venv rebuild that skips this line has a voice that fails on
+# first use (dev venvs self-heal via spacy's auto-download; the frozen build
+# bundles it — this line is for reproducible rebuilds). After pip install:
+#
+#   python -m spacy download en_core_web_sm
+#
+# Build tooling (PyInstaller) lives in requirements-dev.txt, not here — the
+# runtime recipe stays a runtime recipe.
+
+# Faster HuggingFace downloads AND silences the 'Xet Storage... falling
+# back' warning spam that filled the fresh-machine log (VM, 7/11).
+hf_xet

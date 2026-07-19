@@ -1,0 +1,416 @@
+.tune {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gap-lg) var(--gap-xl);
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tune-title {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 30px;
+  margin: 0 0 var(--gap-xs);
+}
+
+.tune-intro {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0 0 var(--gap-lg);
+}
+
+.tune-block {
+  padding: var(--gap-lg) 0;
+  border-top: 1px solid var(--border);
+}
+
+.tune-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tune-name {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* The live label showing where the slider sits (Focused / Creative / …). */
+.tune-value {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.tune-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 4px 0 var(--gap-md);
+}
+
+/* --- Slider — themed to the warm palette ------------------------------- */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+}
+
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- Personality picker — a grid of selectable cards ------------------- */
+.persona-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  font-family: var(--font-body);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.persona:hover {
+  border-color: var(--accent);
+}
+
+/* The chosen personality — warm accent border + faint tint. */
+.persona-on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.persona-label {
+  font-family: var(--font-voice);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.persona-blurb {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* --- Live context viewer (glass-box for her thinking) ------------------- */
+.ctx-refresh {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.ctx-refresh:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
+.ctx-refresh:disabled { opacity: 0.5; cursor: default; }
+
+.ctx-empty,
+.ctx-mem-none {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.ctx-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+.ctx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ctx-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.ctx-val {
+  font-family: var(--font-voice);
+  font-size: 15px;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.ctx-mem { display: flex; flex-direction: column; gap: 8px; }
+.ctx-mem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ctx-mem-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.ctx-mem-text { font-size: 14px; color: var(--text); }
+.ctx-mem-score {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-deep);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.ctx-tokens { display: flex; flex-direction: column; gap: 6px; }
+.ctx-bar {
+  height: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ctx-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.ctx-tokens-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Raw context (the literal wall of text the model reads) ------------- */
+.ctx-raw {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.ctx-raw-toggle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--accent-deep);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.ctx-raw-toggle:hover { color: var(--accent); }
+
+.ctx-raw-body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+.ctx-raw-msg {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;          /* let it shrink inside flex instead of overflowing */
+  display: flex;
+  flex-direction: column;
+}
+.ctx-raw-role {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
+}
+.ctx-raw-system .ctx-raw-role { color: var(--accent-deep); }
+.ctx-raw-text {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;       /* wrap long lines instead of clipping */
+  overflow-wrap: anywhere;     /* break very long unbroken strings */
+  /* The system prompt is huge — give each block its own scroll so one giant
+     block doesn't dominate, and the others stay visible. */
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* --- Conversation-window budget readout + info popover ------------------ */
+.cw-budget {
+  margin-top: 14px;
+  position: relative;
+}
+.cw-bar {
+  height: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cw-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.cw-bar.is-over .cw-bar-fill { background: var(--terracotta, #BE6C4A); }
+
+.cw-budget-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cw-over-text { color: var(--terracotta, #BE6C4A); font-weight: 500; }
+
+/* Conversation-window head: value + reset-to-default */
+.cw-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cw-default {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.cw-default:hover { color: var(--accent-deep); border-color: var(--accent); }
+
+/* Pinned vs relevant distinction in the context viewer */
+.ctx-mem-counts { color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.ctx-mem-item.is-pinned {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+.ctx-mem-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* Memories-in-context header: label left, info icon right */
+.ctx-mem-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Custom personality free-text */
+.persona-custom {
+  margin-top: 14px;
+}
+.persona-custom-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  resize: vertical;
+  min-height: 110px;
+}
+.persona-custom-input:focus { border-color: var(--accent); }
+.persona-custom-input::placeholder { color: var(--text-muted); }
+.persona-custom-hint {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Pinned-cost nudge — quiet by default, terracotta when it's a big share */
+.ctx-pin-cost {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.ctx-pin-cost.is-heavy {
+  color: var(--terracotta, #BE6C4A);
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* Memory placement — the lost-in-the-middle control */
+.persona-grid.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.tune-subdesc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 14px 0 8px;
+}

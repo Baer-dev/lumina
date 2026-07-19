@@ -1,0 +1,555 @@
+/* The Memory room — a full-bleed constellation canvas with a slide-in edit
+   panel. The graph uses its own dusty functional palette (set inline per node);
+   the chrome around it stays in Lumina's warm voice. */
+
+.memory {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.mem-canvas-wrap {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mem-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Empty state — an invitation, not a dead end. */
+.mem-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: var(--gap-lg);
+  pointer-events: none;
+}
+.mem-empty p {
+  margin: 0;
+  font-family: var(--font-voice);
+  font-size: 18px;
+  color: var(--text);
+}
+.mem-empty-sub {
+  font-size: 14px !important;
+  color: var(--text-muted) !important;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+/* Legend — the category key (color + label, never color alone). */
+.mem-legend {
+  position: absolute;
+  bottom: var(--gap-md);
+  left: var(--gap-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.mem-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+.mem-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* --- Edit panel (floats over the canvas, slides in from the right) ------ */
+.mem-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  padding: var(--gap-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  overflow-y: auto;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.10);
+  /* Slide in/out from the right edge. */
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5;
+}
+.mem-panel.is-open {
+  transform: translateX(0);
+}
+
+.mem-panel-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.mem-panel-close:hover { color: var(--text); background: var(--bg); }
+
+.mem-panel-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: var(--gap-xs);
+}
+
+.mem-panel-text {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+}
+.mem-panel-text:focus { border-color: var(--accent); }
+
+.mem-save {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.mem-save:hover { background: var(--accent-deep); }
+
+.mem-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mem-cat {
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-transform: capitalize;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.mem-cat:hover { color: var(--text); }
+.mem-cat.is-on { font-weight: 600; }
+
+.mem-panel-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: var(--gap-xs);
+}
+
+.mem-panel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--gap-sm);
+  padding-top: var(--gap-sm);
+  border-top: 1px solid var(--border);
+}
+.mem-pin,
+.mem-delete {
+  font-family: var(--font-body);
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.mem-pin:hover { border-color: var(--accent); }
+.mem-delete { margin-left: auto; }
+.mem-delete:hover { color: var(--terracotta, #BE6C4A); border-color: var(--terracotta, #BE6C4A); }
+
+/* Search — a subtle floating pill at bottom-center. Quiet until used, so the
+   constellation stays the star. Type a query and relevant nodes light up. */
+.mem-bottombar {
+  position: absolute;
+  bottom: var(--gap-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mem-search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 6px 4px 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  opacity: 0.85;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.mem-search:focus-within {
+  opacity: 1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+.mem-add-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  padding: 0 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mem-add-btn:hover { background: var(--accent-deep); }
+.mem-add-plus {
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;
+}
+.mem-add-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  /* Hidden by default; slides open on hover/focus. */
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-left: 0;
+  transition: max-width 0.56s ease, opacity 0.4s ease, margin-left 0.56s ease;
+}
+.mem-add-btn:hover .mem-add-label,
+.mem-add-btn:focus-visible .mem-add-label {
+  max-width: 140px;
+  opacity: 1;
+  margin-left: 6px;
+}
+
+/* Add-memory form, floating just above the bottom bar. */
+.mem-add-form {
+  position: absolute;
+  bottom: calc(var(--gap-md) + 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 380px;
+  max-width: 90vw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 6;
+}
+.mem-add-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+  resize: vertical;
+}
+.mem-add-input:focus { border-color: var(--accent); }
+.mem-add-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mem-add-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.mem-add-cancel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.mem-add-cancel:hover { color: var(--text); }
+.mem-add-save {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+.mem-add-save:hover:not(:disabled) { background: var(--accent-deep); }
+.mem-add-save:disabled { opacity: 0.5; cursor: default; }
+.mem-search-input {
+  width: 220px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 6px 0;
+}
+.mem-search-input::placeholder { color: var(--text-muted); }
+.mem-search-clear {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+.mem-search-clear:hover { color: var(--text); background: var(--bg); }
+
+/* Semantic zoom: pan cursor, back button, galaxy hint */
+.mem-canvas { cursor: grab; }
+.mem-canvas:active { cursor: grabbing; }
+
+.mem-back {
+  position: absolute;
+  top: var(--gap-md);
+  left: var(--gap-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  z-index: 4;
+}
+.mem-back:hover { border-color: var(--accent); }
+
+.mem-galaxy-hint {
+  /* Plain quiet text — the pill dressing made it LOOK clickable, and it
+     isn't (field finding 7/5: tester kept tapping it). A hint should whisper,
+     not wear a button costume. */
+  position: absolute;
+  top: var(--gap-md);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Tidy tool — wrench button spins subtly on hover; panel lists similar pairs. */
+.mem-tidy-icon svg { transition: transform 0.56s ease; }
+.mem-tidy-btn:hover .mem-tidy-icon svg { transform: rotate(-20deg); }
+
+.mem-tidy-panel {
+  position: absolute;
+  bottom: calc(var(--gap-md) + 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  max-width: 92vw;
+  max-height: 60%;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  z-index: 6;
+}
+.mem-tidy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mem-tidy-title {
+  font-family: var(--font-voice);
+  font-size: 16px;
+  color: var(--text);
+}
+.mem-tidy-empty {
+  margin: 6px 2px 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.mem-tidy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mem-tidy-pair {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mem-tidy-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mem-tidy-mem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.mem-tidy-text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.mem-tidy-del {
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.mem-tidy-del:hover { color: var(--terracotta, #BE6C4A); }
+.mem-tidy-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mem-tidy-score {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.mem-tidy-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Layout lens — Huddles vs Meaning */
+.mem-lens {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  z-index: 5;
+}
+.mem-lens-btn {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.mem-lens-btn.is-on {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.mem-whisper {
+  margin: 0 0 8px;
+  padding: 0 var(--gap-lg);
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--terracotta, #BE6C4A);
+}
+
+/* The empty state's literal door (VM 7/11). The overlay is pointer-events:
+   none so the canvas stays interactive; the button opts back in. */
+.mem-empty-add {
+  pointer-events: auto;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.mem-empty-add:hover { background: var(--accent-deep); }

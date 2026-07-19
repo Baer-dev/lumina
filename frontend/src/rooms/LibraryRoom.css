@@ -1,0 +1,358 @@
+/* The Library — notes. List left, editor/viewer right. Desktop-first; a
+   responsive collapse to list-then-fullscreen comes later for phones. */
+
+.library {
+  flex: 1;
+  display: flex;
+  min-height: 0;          /* lets children scroll instead of overflowing */
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- Left: notes list -------------------------------------------------- */
+.lib-list {
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap-md);
+  gap: var(--gap-sm);
+  overflow-y: auto;
+}
+
+.lib-new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+.lib-new:hover { border-color: var(--accent); }
+.lib-plus { font-size: 17px; line-height: 1; color: var(--accent); }
+
+.lib-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lib-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.lib-note:hover { background: var(--surface); }
+.lib-note.is-active {
+  background: var(--surface);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.lib-note-main {
+  min-width: 0;           /* allow text truncation */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lib-note-title {
+  font-family: var(--font-voice);
+  font-size: 15px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lib-note-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-delete {
+  flex-shrink: 0;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.lib-note:hover .lib-delete { opacity: 1; }
+.lib-delete:hover { color: var(--terracotta, #BE6C4A); }
+
+/* Inline delete confirmation — deliberate, to protect real (possibly Obsidian)
+   files. "Yes" is terracotta (the consequence), "No" is the easy calm default. */
+.lib-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.lib-confirm-q {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.lib-confirm-yes,
+.lib-confirm-no {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.lib-confirm-yes {
+  color: #fff;
+  background: var(--terracotta, #BE6C4A);
+}
+.lib-confirm-no {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lib-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: var(--gap-md);
+  text-align: center;
+}
+
+/* --- Right: editor / viewer -------------------------------------------- */
+.lib-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lib-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: var(--gap-md) var(--gap-lg) var(--gap-sm);
+}
+
+.lib-tab {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lib-tab:hover { color: var(--text); }
+.lib-tab.is-on {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.lib-textarea {
+  flex: 1;
+  resize: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--gap-sm) var(--gap-lg) var(--gap-lg);
+}
+.lib-textarea::placeholder { color: var(--text-muted); }
+
+.lib-preview {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gap-sm) var(--gap-lg) var(--gap-lg);
+  font-family: var(--font-voice);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.lib-blank {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* Markdown elements inside the preview (reuses the chat's markdown approach). */
+.lib-preview.markdown h1 { font-size: 1.5em; font-weight: 500; margin: 0 0 0.4em; }
+.lib-preview.markdown h2 { font-size: 1.3em; font-weight: 500; margin: 0.6em 0 0.3em; }
+.lib-preview.markdown h3 { font-size: 1.15em; font-weight: 500; margin: 0.5em 0 0.3em; }
+.lib-preview.markdown p { margin: 0 0 0.7em; }
+.lib-preview.markdown ul,
+.lib-preview.markdown ol { margin: 0.4em 0; padding-left: 1.4em; }
+.lib-preview.markdown li { margin: 0.25em 0; }
+.lib-preview.markdown code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.lib-preview.markdown blockquote {
+  margin: 0.5em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--border);
+  color: var(--text-muted);
+}
+.lib-preview.markdown a { color: var(--accent-deep); text-decoration: underline; }
+
+/* Persistent save status — calm, always-present, never blinks. Muted while
+   editing, sage once saved. */
+.lib-saved {
+  margin-left: auto;
+  align-self: center;
+  font-size: 12px;
+  transition: color 0.3s ease;
+  pointer-events: none;
+}
+.lib-saved.status-editing { color: var(--text-muted); }
+.lib-saved.status-saved { color: var(--sage, #9DAB8E); }
+
+/* Skills group — same list language, quietly distinct */
+.lib-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 16px 4px 6px;
+}
+.lib-group-label {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.lib-group-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.8;
+}
+.lib-skill .lib-note-title {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12.5px;
+}
+.lib-skill-seed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.lib-skill-seed:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* --- Appended 7/5 --- */
+
+/* The Skills group head: label + InfoTip side by side. */
+.lib-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Top row: new-note + refresh side by side. The refresh exists for the
+   Obsidian era — external edits arrive on demand, not by magic. */
+.lib-toprow {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.lib-toprow .lib-new { flex: 1; }
+.lib-refresh {
+  flex-shrink: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.lib-refresh:hover { color: var(--text); border-color: var(--accent); }
+
+/* Inline title — the filename, worn big (the 7/5 pivot: one name per note,
+   shared with Obsidian). Serif, quiet underline on focus, terracotta whisper
+   when a rename is refused. */
+.lib-title-wrap { padding: 0 var(--gap-lg); }
+.lib-title-input {
+  width: 100%;
+  font-family: var(--font-voice);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid transparent;
+}
+.lib-title-input:focus { border-bottom-color: var(--border); }
+.lib-title-input::placeholder { color: var(--text-muted); }
+.lib-title-view {
+  font-family: var(--font-voice);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+  padding: 2px var(--gap-lg) 8px;
+}
+.lib-title-error {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--terracotta, #BE6C4A);
+}
+
+.lib-whisper {
+  margin: 0;
+  padding: 8px var(--gap-lg) 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--terracotta, #BE6C4A);
+}

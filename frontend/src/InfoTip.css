@@ -1,0 +1,68 @@
+/* Reusable info icon + popover. Quiet line-icon; popover floats above. */
+.infotip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.infotip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.infotip-btn:hover { color: var(--accent-deep); }
+
+.infotip-pop {
+  /* Position/size arrive inline from the component (FIXED, viewport-clamped,
+     escapes scroll containers). The class keeps the look. */
+  position: fixed;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  z-index: 20;
+}
+/* .infotip-right / .infotip-left retired — alignment is a component
+   preference now, honored within the viewport clamp. */
+
+.infotip-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.infotip-close:hover { color: var(--text); }
+
+/* Shared content styles so every explainer reads consistently. */
+.infotip-pop p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.infotip-pop p + p { margin-top: 10px; }
+.infotip-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.infotip-h {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+  margin-bottom: 3px;
+}

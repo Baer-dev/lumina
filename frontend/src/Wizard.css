@@ -1,0 +1,357 @@
+/* The wizard: a calm, centered, full-screen first moment. Everything speaks
+   the app's existing tokens — no new colors, no new fonts, so the handshake
+   and the home feel like one place. */
+
+.wizard {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: var(--gap-lg);
+  z-index: 100;
+}
+
+.wiz-card {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.wiz-dot {
+  transform: scale(1.6);
+  margin-bottom: 6px;
+}
+
+.wiz-title {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 28px;
+  margin: 0;
+  color: var(--text);
+}
+
+.wiz-lead {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.55;
+  max-width: 440px;
+}
+
+.wiz-hw {
+  font-size: 12.5px;
+  color: var(--sage, #9DAB8E);
+  margin: 0;
+}
+
+.wiz-primary {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  margin-top: 6px;
+  text-decoration: none;
+}
+.wiz-primary:hover:not(:disabled) { background: var(--accent-deep); }
+.wiz-primary:disabled { opacity: 0.45; cursor: default; }
+.wiz-link { display: inline-block; }
+
+.wiz-skip {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wiz-skip:hover { color: var(--text); }
+
+.wiz-waiting {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 4px 0 0;
+}
+
+.wiz-error {
+  font-size: 13px;
+  color: var(--terracotta, #BE6C4A);
+  margin: 0;
+}
+
+/* --- The brain shelf --- */
+.wiz-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.wiz-brain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease;
+}
+.wiz-brain:hover:not(:disabled) { border-color: var(--accent); }
+.wiz-brain.is-blocked {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.wiz-brain-label {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.wiz-brain-id {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.wiz-brain-blurb {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.wiz-brain-note {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.wiz-brain-note.is-good  { color: var(--sage, #9DAB8E); }
+.wiz-brain-note.is-tight { color: var(--terracotta, #BE6C4A); opacity: 0.85; }
+.wiz-brain-note.is-no    { color: var(--text-muted); font-style: italic; }
+
+/* --- Name + purpose chips --- */
+.wiz-input {
+  font-family: var(--font-body);
+  font-size: 17px;
+  text-align: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  width: 100%;
+  max-width: 320px;
+  outline: none;
+}
+.wiz-input:focus { border-color: var(--accent); }
+
+.wiz-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.wiz-chips-wrap { max-width: 460px; }
+
+.wiz-chip {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 15px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.wiz-chip:hover { color: var(--text); }
+.wiz-chip.is-on {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+
+/* --- The vibe audition --- */
+.wiz-vibes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 480px) {
+  .wiz-vibes { grid-template-columns: 1fr; }
+}
+
+.wiz-vibe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease;
+}
+.wiz-vibe:hover { border-color: var(--accent); }
+
+.wiz-vibe-label {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.wiz-vibe-line {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* --- The Meet moment --- */
+.wiz-greeting {
+  font-family: var(--font-voice);
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 440px;
+}
+
+.wiz-safety {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+/* --- Download progress --- */
+.wiz-bar {
+  width: 100%;
+  max-width: 360px;
+  height: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.wiz-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* The strip: pinned narration while the birth taps run over the download. */
+.wiz-strip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.wiz-strip-error { color: var(--terracotta, #BE6C4A); }
+
+/* --- Appended: the back button + remembered choices --- */
+.wiz-back {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 8px 20px;
+  margin-top: 10px;
+}
+.wiz-back:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.wiz-brain.is-on,
+.wiz-vibe.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* --- Appended: the voice audition --- */
+.wiz-voices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 480px) {
+  .wiz-voices { grid-template-columns: 1fr; }
+}
+
+.wiz-voice {
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.wiz-voice:hover { border-color: var(--accent); }
+.wiz-voice.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.wiz-voice-pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.wiz-voice-play {
+  width: 42px;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.wiz-voice-play:hover:not(:disabled) { color: var(--text); }
+.wiz-voice-play:disabled { opacity: 0.6; cursor: default; }

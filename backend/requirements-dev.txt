@@ -1,0 +1,8 @@
+# Lumina build-time tooling — needed to SHIP her, not to RUN her. Kept apart
+# from requirements.txt so the runtime recipe stays honest about what the app
+# itself stands on.
+#
+#   pip install -r requirements-dev.txt
+
+pyinstaller==6.11.1     # freezes the backend into Lumina.exe (see lumina.spec)
+                        # ^ VERIFY this pin: run `pip show pyinstaller` and match.

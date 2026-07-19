@@ -1,0 +1,63 @@
+/* ============================================================================
+   Fonts — bundled locally, not fetched from Google.
+
+   Lumina's whole promise is that she runs on your computer. Fetching fonts
+   from fonts.googleapis.com on every launch quietly broke that: an
+   unannounced call to Google's servers, a broken look when offline, and a
+   contradiction of the "Under the hood" panel's claim that nothing touches
+   the internet unless you switched it on by name. These files ship WITH the
+   app, so she renders identically on a plane, in a bunker, or on grandma's
+   dial-up.
+
+   Both families are SIL Open Font License — free to bundle and redistribute,
+   including commercially. (Noted in THIRD_PARTY_LICENSES.)
+
+   Files live in frontend/public/fonts/ and are served from the app's own
+   origin, so the paths below are absolute-from-root.
+   ============================================================================ */
+
+/* --- DM Sans: clean body text -------------------------------------------- */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v17-latin_latin-ext-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v17-latin_latin-ext-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v17-latin_latin-ext-600.woff2') format('woff2');
+}
+
+/* --- Spectral: serif, for headers and Lumina's "voice" -------------------- */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/spectral-v15-latin_latin-ext-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/spectral-v15-latin_latin-ext-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/spectral-v15-latin_latin-ext-600.woff2') format('woff2');
+}

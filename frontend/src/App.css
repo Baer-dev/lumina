@@ -1,0 +1,66 @@
+/* ============================================================================
+   APP SHELL — the frame that holds the rooms.
+   Just the top bar (wordmark + presence dot + nav pill) and the app container.
+   Each room owns its own styling in its own file.
+   ============================================================================ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* The Memory room wants to sprawl — break out of the narrow chat column and use
+   the full screen width so the constellation has room to breathe. */
+.app-wide {
+  max-width: none;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-md) var(--gap-lg);
+}
+
+.wordmark {
+  font-family: var(--font-voice);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Loading splash: just the breathing presence dot, centered, while the app
+   loads settings + the conversation — so it reveals once in the right state. */
+.app-loading {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pushes the nav pill to the far right of the top bar. */
+.topbar-right {
+  margin-left: auto;
+}
+
+/* The ambient presence dot — Lumina's only "presence." Gentle gold glow that
+   breathes; tucked by the wordmark, never center stage. (Sage in dark mode,
+   via the --dot variable.) */
+.presence-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 8px 1px var(--dot);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50%      { opacity: 1;    transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-dot { animation: none; }
+}

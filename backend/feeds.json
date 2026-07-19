@@ -1,0 +1,18 @@
+{
+  "_readme": "Lumina's curated news sources. This file is yours to edit — add any outlet that publishes an RSS/Atom feed, remove ones you don't want, or fix a URL if an outlet moves theirs. Each feed needs: id (unique), name (shown in the app), category (tech / money / us / world), url (the RSS feed URL, not the homepage).",
+  "feeds": [
+    { "id": "arstechnica", "name": "Ars Technica",   "category": "tech",  "url": "https://feeds.arstechnica.com/arstechnica/index" },
+    { "id": "theverge",    "name": "The Verge",      "category": "tech",  "url": "https://www.theverge.com/rss/index.xml" },
+    { "id": "hackernews",  "name": "Hacker News",    "category": "tech",  "url": "https://news.ycombinator.com/rss" },
+
+    { "id": "marketwatch", "name": "MarketWatch",    "category": "money", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
+    { "id": "cnbc",        "name": "CNBC Top News",  "category": "money", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
+    { "id": "yahoofin",    "name": "Yahoo Finance",  "category": "money", "url": "https://finance.yahoo.com/news/rssindex" },
+
+    { "id": "npr",         "name": "NPR News",       "category": "us",    "url": "https://feeds.npr.org/1001/rss.xml" },
+    { "id": "guardian_us", "name": "The Guardian US","category": "us",    "url": "https://www.theguardian.com/us-news/rss" },
+
+    { "id": "bbc_world",   "name": "BBC World",      "category": "world", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "id": "guardian_w",  "name": "The Guardian World", "category": "world", "url": "https://www.theguardian.com/world/rss" }
+  ]
+}

@@ -1,0 +1,481 @@
+.settings {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gap-lg) var(--gap-xl);
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.settings-title {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 30px;
+  margin: 0 0 var(--gap-lg);
+}
+
+/* A block groups related settings, separated by generous space. */
+.setting-block {
+  padding: var(--gap-md) 0;
+  border-top: 1px solid var(--border);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-lg);
+  padding: var(--gap-sm) 0;
+}
+
+.setting-name {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 18px;
+  margin: 0 0 2px;
+}
+
+.setting-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+  max-width: 360px;
+}
+
+/* Text inputs for the names — warm, calm, matches the chat input feel. */
+.text-input {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.text-input:focus {
+  border-color: var(--accent);
+}
+.text-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Segmented light/dark control. */
+.segmented {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.seg {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.seg-on {
+  background: var(--accent);
+  color: var(--send-text);
+  font-weight: 500;
+}
+
+/* Glass-box panel — quietly honest about what's running. */
+.glass-title {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 18px;
+  margin: 0 0 var(--gap-xs);
+}
+.glass-intro {
+  margin-bottom: var(--gap-md);
+  max-width: none;
+}
+.glass-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 14px;
+}
+.glass-grid dt {
+  color: var(--text-muted);
+}
+.glass-grid dd {
+  margin: 0;
+  color: var(--text);
+}
+.glass-grid code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* Pronoun picker — preset chips + an optional custom field. */
+.pronoun-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.pronoun-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.pronoun-chip {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.pronoun-chip:hover { color: var(--text); }
+.pronoun-chip.is-on {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.pronoun-custom {
+  max-width: 160px;
+}
+
+/* Weather consent config */
+.weather-config {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.weather-loc-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.weather-loc-input {
+  flex: 1;
+  min-width: 180px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  outline: none;
+}
+.weather-loc-input:focus { border-color: var(--accent); }
+.weather-loc-save {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--send-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.weather-loc-save:hover:not(:disabled) { background: var(--accent-deep); }
+.weather-loc-save:disabled { opacity: 0.5; cursor: default; }
+.weather-place {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sage, #9DAB8E);
+}
+.weather-place.is-missing { color: var(--text-muted); font-style: italic; }
+
+/* News menu — category-grouped outlet pills */
+.news-menu {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.news-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.news-cat-label {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.news-cat-feeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.news-feed {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.news-feed:hover { border-color: var(--accent); }
+.news-feed.is-on {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.news-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* --- Appended 7/5 --- */
+
+/* The voice shelf: six curated presets, pick on the left, sample on the right. */
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.voice-card {
+  display: flex;
+  align-items: stretch;
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.voice-card.voice-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.voice-pick {
+  flex: 1;
+  text-align: left;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.voice-label {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
+}
+.voice-blurb {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.voice-sample {
+  width: 40px;
+  border: none;
+  border-left: 0.5px solid var(--border);
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.voice-sample:hover { color: var(--text); }
+
+/* Voice setup whisper — terracotta because it's a genuine setup problem. */
+.voice-error {
+  font-size: 12.5px;
+  color: var(--terracotta, #BE6C4A);
+  margin: 8px 0 0;
+}
+
+/* Notes location: path input + set button, the Obsidian-vault door. */
+.notes-dir-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.notes-dir-row .weather-loc-input { flex: 1; }
+
+/* The migration offer — appears when a notes_dir change leaves notes behind. */
+.notes-migrate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.notes-migrate-q {
+  font-size: 13px;
+  color: var(--text);
+}
+.notes-migrate-leave {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.notes-migrate-leave:hover { color: var(--text); }
+
+/* --- Appended 7/9 --- */
+
+/* Vocabulary refresh — the "didn't take" list, expandable. Quiet, not
+   alarming: a rejection is the validator doing its job, and the summary
+   borrows terracotta from .voice-error because it wants a glance, not a
+   panic. */
+.vocab-problems {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.vocab-problems summary {
+  cursor: pointer;
+  color: var(--terracotta, #BE6C4A);
+}
+.vocab-problems ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.vocab-problems li {
+  margin: 2px 0;
+}
+
+/* --- Appended 7/10: the Brain section (the wizard's shelf, at home) --- */
+.brain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.brain-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.brain-card:hover:not(.is-blocked) { border-color: var(--accent); }
+.brain-card.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.brain-card.is-blocked { opacity: 0.55; }
+.brain-pick {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.brain-card.is-blocked .brain-pick { cursor: default; }
+.brain-label {
+  font-family: var(--font-voice);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+.brain-id {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.brain-blurb {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.brain-note { font-size: 12px; margin-top: 3px; }
+.brain-note.is-good  { color: var(--sage, #9DAB8E); }
+.brain-note.is-tight { color: var(--terracotta, #BE6C4A); opacity: 0.85; }
+.brain-note.is-muted { color: var(--text-muted); font-style: italic; }
+.brain-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+.brain-confirm-q {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Brain section: collapsed by default behind the current-brain line. */
+.brain-details { margin-top: 8px; }
+.brain-summary {
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px 0;
+}
+.brain-summary:hover { color: var(--accent-deep); }
+
+.brain-extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.brain-extra-select {
+  flex: 1;
+  min-width: 220px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  outline: none;
+}
+.brain-extra-select:focus { border-color: var(--accent); }
+.brain-extra-hint {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Voice first-enable announce — the wizard's download courtesy, at home. */
+.voice-announce {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.voice-announce .setting-desc { max-width: none; }
